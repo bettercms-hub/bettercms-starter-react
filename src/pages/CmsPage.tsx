@@ -8,7 +8,7 @@
  */
 import { BcmsBlocks } from "@bettercms-ai/react";
 import { Layout } from "../components/Layout";
-import { getPage, getForms } from "../lib/content";
+import { getPage, getForms, getComponents } from "../lib/content";
 import { API_URL } from "../lib/config";
 import { brandName } from "../lib/seo";
 
@@ -27,6 +27,7 @@ export function CmsPage({ slug, fallbackTitle }: { slug: string; fallbackTitle?:
           <BcmsBlocks
             blocks={page.blocks}
             forms={forms}
+            components={getComponents()}
             turnstileSiteKey={turnstileSiteKey}
             apiBase={API_URL}
           />

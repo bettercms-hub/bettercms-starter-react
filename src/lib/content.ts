@@ -1,5 +1,5 @@
 import type { ContentBlock } from "@bettercms-ai/types";
-import type { DeliveryForm } from "@bettercms-ai/sdk";
+import type { DeliveryComponent, DeliveryForm } from "@bettercms-ai/sdk";
 import snapshot from "virtual:bcms-content";
 
 /**
@@ -27,6 +27,7 @@ interface Snapshot {
   collections?: Record<string, SnapshotEntry<unknown>[]>;
   pages?: SnapshotPage[];
   forms?: DeliveryForm[];
+  components?: DeliveryComponent[];
   turnstileSiteKey?: string | null;
 }
 
@@ -38,6 +39,8 @@ export const getForms = (): { items: DeliveryForm[]; turnstileSiteKey: string | 
   items: snap().forms ?? [],
   turnstileSiteKey: snap().turnstileSiteKey ?? undefined,
 });
+/** The section definitions a page's blocks point at: without them a section draws nothing. */
+export const getComponents = (): DeliveryComponent[] => snap().components ?? [];
 export const listEntries = <T>(model: string): SnapshotEntry<T>[] =>
   (snap().collections?.[model] ?? []) as SnapshotEntry<T>[];
 export const getEntry = <T>(model: string, slug: string): SnapshotEntry<T> | undefined =>
